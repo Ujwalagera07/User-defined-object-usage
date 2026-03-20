@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html><body>
+<h3>User-Defined Object Demo</h3>
+<button onclick="createStudent()">Create & Display</button>
+<pre id="out"></pre>
+
+<script>
+// Constructor
+function Student(name, rollno, marks) {
+    this.name = name;
+    this.rollno = rollno;
+    this.marks = marks;
+    
+    // Method
+    this.grade = function() {
+        return this.marks >= 90 ? 'A' : this.marks >= 75 ? 'B' : 'C';
+    }
+    
+    // Accessor (getter)
+    Object.defineProperty(this, 'status', {
+        get: function() { return this.marks >= 35 ? 'Pass' : 'Fail'; }
+    });
+}
+
+function createStudent() {
+    // Create object instance
+    let s1 = new Student("Ujwala", 4733, 98);
+    
+    let res = 'Student Object:\n';
+    res += 'Name: ' + s1.name + '\n';
+    res += 'RollNo: ' + s1.rollno + '\n';
+    res += 'Marks: ' + s1.marks + '\n';
+    res += 'Grade: ' + s1.grade() + '\n';
+    res += 'Status: ' + s1.status + '\n';
+    
+    document.getElementById('out').textContent = res;
+}
+</script>
+</body></html>
